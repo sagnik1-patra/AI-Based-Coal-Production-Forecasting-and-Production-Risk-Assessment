@@ -1,0 +1,89 @@
+project:
+  name: AI-Based Coal Production Forecasting and Production Risk Assessment
+  version: '1.0'
+  task: Time Series Regression
+dataset:
+  path: C:\Users\sagni\Downloads\AI-Based Coal Production Forecasting and Production
+    Risk Assessment\PRODUCTION_OF_COAL_1.xls
+  selected_sheet: Production of coal & Derivative
+  total_records: 11
+  usable_model_records: 10
+  columns:
+  - year
+  - coking_coal
+  - non_coking_coal
+  - total_production
+  - hard_coke
+  - washed_coke
+  - production_growth
+  - lag_1
+  - previous_year
+  start_year: 2000
+  end_year: 2010
+  year_type: Financial year starting year
+  target: total_production
+  features:
+  - year
+  - lag_1
+training:
+  random_seed: 42
+  split_type: Chronological
+  training_samples: 8
+  testing_samples: 2
+  final_refit_samples: 10
+  ann_epochs: 150
+  ann_optimizer: Adam
+  ann_learning_rate: 0.005
+  ann_loss: Mean Squared Error
+models:
+  evaluated_models:
+  - Naive Forecast
+  - Linear Regression
+  - Gradient Boosting
+  - Artificial Neural Network
+  - Random Forest
+  best_ml_model: Linear Regression
+  best_overall_method: Naive Forecast
+  selection_metric: RMSE
+risk_assessment:
+  low_risk: Growth greater than 5%
+  moderate_risk: Growth from 0% to 5%
+  high_risk: Growth from -5% to below 0%
+  critical_risk: Growth below -5%
+  threshold_type: Proposed heuristic
+evaluation:
+- Model: Naive Forecast
+  MAE: 4.157
+  MSE: 22.742218
+  RMSE: 4.768880162050626
+  R2: -26.463130056756423
+  MAPE: 34.04254326903459
+- Model: Linear Regression
+  MAE: 6.429390589881946
+  MSE: 41.34027602665673
+  RMSE: 6.4296404274777865
+  R2: -48.921840389634966
+  MAPE: 55.01081380023307
+- Model: Gradient Boosting
+  MAE: 7.611308669371073
+  MSE: 58.760119660443266
+  RMSE: 7.665514963813147
+  R2: -69.95775831474852
+  MAPE: 65.7713932258312
+- Model: Artificial Neural Network
+  MAE: 7.652627944946289
+  MSE: 62.151811932429865
+  RMSE: 7.883642047456864
+  R2: -74.05351036400174
+  MAPE: 66.77798385830485
+- Model: Random Forest
+  MAE: 8.080753333333334
+  MSE: 66.12667443417779
+  RMSE: 8.131830939842379
+  R2: -78.85348923339906
+  MAPE: 69.79077524779987
+output_files:
+  h5: model.h5
+  pkl: model.pkl
+  json: model.json
+  yaml: config.yaml

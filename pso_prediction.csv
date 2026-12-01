@@ -1,0 +1,6 @@
+Year,Financial_Year,Previous_Production,Predicted_Production,Production_Change,Growth_Rate_Percentage,Risk_Level,Recommendation,Model
+2011,2011-12,10.840000,13.220399,2.380399,21.959399,Low Risk,Maintain production planning,PSO-Optimized ANN
+2012,2012-13,13.220399,14.316903,1.096504,8.294033,Low Risk,Maintain production planning,PSO-Optimized ANN
+2013,2013-14,14.316903,15.679778,1.362875,9.519342,Low Risk,Maintain production planning,PSO-Optimized ANN
+2014,2014-15,15.679778,16.107635,0.427857,2.728721,Moderate Risk,Monitor production performance,PSO-Optimized ANN
+2015,2015-16,16.107635,15.853669,-0.253966,-1.576683,High Risk,Investigate production decline,PSO-Optimized ANN

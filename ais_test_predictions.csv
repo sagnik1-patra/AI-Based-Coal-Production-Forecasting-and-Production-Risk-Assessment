@@ -1,0 +1,3 @@
+Financial_Year,Actual_Production,Naive_Forecast,Linear_Regression,Random_Forest,Gradient_Boosting,Baseline_ANN,AIS_Optimized_ANN
+2009-10,12.660000,19.154000,19.146071,19.830753,19.361309,18.418137,19.141764
+2010-11,10.840000,12.660000,17.212710,19.830753,19.361309,20.387119,17.213985

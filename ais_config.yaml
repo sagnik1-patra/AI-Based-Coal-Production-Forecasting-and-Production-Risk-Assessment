@@ -1,0 +1,115 @@
+project:
+  name: AIS-Based Coal Production Forecasting and Production Risk Assessment
+  version: '1.0'
+  task: Time Series Regression
+  optimization: Artificial Immune System
+  algorithm: Clonal Selection Algorithm
+dataset:
+  path: C:\Users\sagni\Downloads\AI-Based Coal Production Forecasting and Production
+    Risk Assessment\PRODUCTION_OF_COAL_1.xls
+  preprocessed_source: C:\Users\sagni\Downloads\AI-Based Coal Production Forecasting
+    and Production Risk Assessment\model.pkl
+  records: 10
+  features:
+  - year
+  - lag_1
+  target: total_production
+  start_year: 2001
+  end_year: 2010
+ais_parameters:
+  population_size: 8
+  generations: 8
+  selected_antibodies: 3
+  clone_factor: 2
+  replacement_count: 2
+  mutation_rate: 0.25
+  fitness_function: Validation RMSE
+  validation_method: TimeSeriesSplit
+  validation_folds: 2
+  best_fitness: 0.7672590827300961
+  best_antibody:
+  - 6.620731374746805
+  - 11.733049880813223
+  - -3.7175003496242613
+  - -2.6783486473010285
+  - 54.41757091776008
+  evaluated_configurations: 112
+optimized_ann:
+  neurons_1: 7
+  neurons_2: 12
+  learning_rate: 0.00019164595199089364
+  regularization: 0.0020972555516834486
+  epochs: 54
+training:
+  random_seed: 42
+  split_type: Chronological
+  training_samples: 8
+  testing_samples: 2
+  forecast_years: 5
+performance:
+  best_overall_model: Naive Forecast
+  forecasting_model: AIS-Optimized ANN
+  best_conventional_model: Linear Regression
+  baseline_ann_rmse: 7.883642047456864
+  ais_ann_rmse: 6.428100455223577
+  rmse_improvement_percentage: 18.46280670115942
+risk_thresholds:
+  low_risk: Growth above 5%
+  moderate_risk: Growth from 0% to 5%
+  high_risk: Growth from -5% to below 0%
+  critical_risk: Growth below -5%
+  threshold_type: Experimental heuristic
+evaluation:
+- Model: Naive Forecast
+  MAE: 4.157
+  MSE: 22.742218
+  RMSE: 4.768880162050626
+  R2: -26.463130056756423
+  MAPE: 34.04254326903459
+  R2_Percentage: -2646.313005675642
+  Rank: 1
+- Model: AIS-Optimized ANN
+  MAE: 6.427874565124512
+  MSE: 41.32047546244556
+  RMSE: 6.428100455223577
+  R2: -48.89792955252451
+  MAPE: 54.99968450999499
+  R2_Percentage: -4889.792955252451
+  Rank: 2
+- Model: Linear Regression
+  MAE: 6.429390589881946
+  MSE: 41.34027602665673
+  RMSE: 6.4296404274777865
+  R2: -48.921840389634966
+  MAPE: 55.01081380023307
+  R2_Percentage: -4892.184038963496
+  Rank: 3
+- Model: Gradient Boosting
+  MAE: 7.611308669371073
+  MSE: 58.760119660443266
+  RMSE: 7.665514963813147
+  R2: -69.95775831474852
+  MAPE: 65.7713932258312
+  R2_Percentage: -6995.775831474852
+  Rank: 4
+- Model: Baseline ANN
+  MAE: 7.652627944946289
+  MSE: 62.151811932429865
+  RMSE: 7.883642047456864
+  R2: -74.05351036400174
+  MAPE: 66.77798385830485
+  R2_Percentage: -7405.351036400174
+  Rank: 5
+- Model: Random Forest
+  MAE: 8.080753333333334
+  MSE: 66.12667443417779
+  RMSE: 8.131830939842379
+  R2: -78.85348923339906
+  MAPE: 69.79077524779987
+  R2_Percentage: -7885.348923339906
+  Rank: 6
+output_files:
+  h5: ais_model.h5
+  pkl: ais_model.pkl
+  json: ais_model.json
+  yaml: ais_config.yaml

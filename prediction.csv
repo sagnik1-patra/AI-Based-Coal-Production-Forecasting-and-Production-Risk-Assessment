@@ -1,0 +1,6 @@
+Year,Financial_Year,Previous_Production,Predicted_Production,Production_Change,Growth_Rate_Percentage,Risk_Level,Recommendation,Forecasting_Model
+2011,2011-12,10.840000,10.840000,0.000000,0.000000,Moderate Risk,Monitor production growth,Naive Forecast
+2012,2012-13,10.840000,10.840000,0.000000,0.000000,Moderate Risk,Monitor production growth,Naive Forecast
+2013,2013-14,10.840000,10.840000,0.000000,0.000000,Moderate Risk,Monitor production growth,Naive Forecast
+2014,2014-15,10.840000,10.840000,0.000000,0.000000,Moderate Risk,Monitor production growth,Naive Forecast
+2015,2015-16,10.840000,10.840000,0.000000,0.000000,Moderate Risk,Monitor production growth,Naive Forecast

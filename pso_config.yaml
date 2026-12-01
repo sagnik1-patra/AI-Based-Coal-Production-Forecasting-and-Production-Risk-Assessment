@@ -1,0 +1,126 @@
+project:
+  name: PSO-Based Coal Production Forecasting and Production Risk Assessment
+  version: '1.0'
+  task: Time Series Regression
+  optimization: Particle Swarm Optimization
+dataset:
+  path: C:\Users\sagni\Downloads\AI-Based Coal Production Forecasting and Production
+    Risk Assessment\PRODUCTION_OF_COAL_1.xls
+  preprocessed_source: C:\Users\sagni\Downloads\AI-Based Coal Production Forecasting
+    and Production Risk Assessment\model.pkl
+  records: 10
+  features:
+  - year
+  - lag_1
+  target: total_production
+  start_year: 2001
+  end_year: 2010
+pso_parameters:
+  swarm_size: 10
+  maximum_iterations: 10
+  maximum_inertia_weight: 0.9
+  minimum_inertia_weight: 0.4
+  cognitive_coefficient: 1.5
+  social_coefficient: 1.5
+  velocity_limit: 0.2
+  fitness_function: Validation RMSE
+  validation_method: TimeSeriesSplit
+  validation_folds: 2
+  best_fitness: 1.089216307899383
+  global_best_position:
+  - 12.478793482231767
+  - 5.9820922694400345
+  - -3.746205773422873
+  - -3.1771562639525532
+  - 93.78265629183804
+  evaluated_configurations: 110
+optimized_ann:
+  neurons_1: 12
+  neurons_2: 6
+  learning_rate: 0.00017938834640522845
+  regularization: 0.0006650338266296816
+  epochs: 94
+training:
+  random_seed: 42
+  split_type: Chronological
+  training_samples: 8
+  testing_samples: 2
+  forecast_years: 5
+performance:
+  best_overall_model: Naive Forecast
+  forecasting_model: PSO-Optimized ANN
+  best_conventional_model: Linear Regression
+  baseline_ann_rmse: 7.883642047456864
+  pso_ann_rmse: 7.236128405353608
+  rmse_improvement_percentage: 8.21338206637798
+  ais_comparison_available: true
+  ais_ann_rmse: 6.4281003932702
+  pso_improvement_over_ais_percentage: -12.570245681435852
+risk_thresholds:
+  low_risk: Growth above 5%
+  moderate_risk: Growth from 0% to 5%
+  high_risk: Growth from -5% to below 0%
+  critical_risk: Growth below -5%
+  threshold_type: Experimental heuristic
+evaluation:
+- Model: Naive Forecast
+  MAE: 4.157
+  MSE: 22.742218
+  RMSE: 4.768880162050626
+  R2: -26.463130056756423
+  MAPE: 34.04254326903459
+  R2_Percentage: -2646.313005675642
+  Rank: 1
+- Model: AIS-Optimized ANN
+  MAE: 6.4278745
+  MSE: 41.3204746659605
+  RMSE: 6.4281003932702
+  R2: -48.897928590702186
+  MAPE: 54.99968370175408
+  R2_Percentage: -4889.792859070219
+  Rank: 2
+- Model: Linear Regression
+  MAE: 6.429390589881946
+  MSE: 41.34027602665673
+  RMSE: 6.4296404274777865
+  R2: -48.921840389634966
+  MAPE: 55.01081380023307
+  R2_Percentage: -4892.184038963496
+  Rank: 3
+- Model: PSO-Optimized ANN
+  MAE: 7.2338151931762695
+  MSE: 52.361554298765355
+  RMSE: 7.236128405353608
+  R2: -62.230955559431635
+  MAPE: 61.81456010246009
+  R2_Percentage: -6223.095555943163
+  Rank: 4
+- Model: Gradient Boosting
+  MAE: 7.611308669371073
+  MSE: 58.760119660443266
+  RMSE: 7.665514963813147
+  R2: -69.95775831474852
+  MAPE: 65.7713932258312
+  R2_Percentage: -6995.775831474852
+  Rank: 5
+- Model: Baseline ANN
+  MAE: 7.652627944946289
+  MSE: 62.151811932429865
+  RMSE: 7.883642047456864
+  R2: -74.05351036400174
+  MAPE: 66.77798385830485
+  R2_Percentage: -7405.351036400174
+  Rank: 6
+- Model: Random Forest
+  MAE: 8.080753333333334
+  MSE: 66.12667443417779
+  RMSE: 8.131830939842379
+  R2: -78.85348923339906
+  MAPE: 69.79077524779987
+  R2_Percentage: -7885.348923339906
+  Rank: 7
+output_files:
+  h5: pso_model.h5
+  pkl: pso_model.pkl
+  json: pso_model.json
+  yaml: pso_config.yaml

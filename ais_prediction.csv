@@ -1,0 +1,6 @@
+Year,Financial_Year,Previous_Production,Predicted_Production,Production_Change,Growth_Rate_Percentage,Risk_Level,Recommendation,Model
+2011,2011-12,10.840000,11.750708,0.910708,8.401362,Low Risk,Maintain production planning,AIS-Optimized ANN
+2012,2012-13,11.750708,11.552164,-0.198544,-1.689631,High Risk,Investigate production decline,AIS-Optimized ANN
+2013,2013-14,11.552164,10.877244,-0.674920,-5.842369,Critical Risk,Review production capacity and resources,AIS-Optimized ANN
+2014,2014-15,10.877244,9.984564,-0.892680,-8.206860,Critical Risk,Review production capacity and resources,AIS-Optimized ANN
+2015,2015-16,9.984564,8.987649,-0.996915,-9.984561,Critical Risk,Review production capacity and resources,AIS-Optimized ANN
